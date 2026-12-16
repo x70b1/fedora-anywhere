@@ -98,7 +98,7 @@ KICKSTART_FILE="$1"
 SSH_CONNECTION="$2"
 
 FEDORA_VERSION=44
-FEDORA_REPO="https://download.fedoraproject.org/pub/fedora/linux/releases/$FEDORA_VERSION/Server/x86_64/os"
+FEDORA_REPO="https://download.fedoraproject.org/pub/fedora/linux/releases/$FEDORA_VERSION/Everything/x86_64/os"
 
 
 if [ -z "$KICKSTART_FILE" ] || [ -z "$SSH_CONNECTION" ]; then
