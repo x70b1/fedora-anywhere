@@ -97,7 +97,7 @@ KICKSTART_FILE="$1"
 
 SSH_CONNECTION="$2"
 
-FEDORA_VERSION=44
+FEDORA_VERSION=45
 FEDORA_REPO="https://download.fedoraproject.org/pub/fedora/linux/releases/$FEDORA_VERSION/Everything/x86_64/os"
 
 
