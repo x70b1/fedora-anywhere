@@ -74,8 +74,7 @@ function deployment_fedora() {
         print_message "Added kexec-tools package to system .."
     fi
 
-
-    timeout 1s ssh "$1" "(sudo kexec -l $2/vmlinuz --initrd=$2/initrd.img --command-line='inst.text inst.repo=$3 inst.ks=file:/anywhere.ks' && sudo kexec -e) > /dev/null 2>&1"
+    timeout 1s ssh "$1" "(CONSOLE_ARGS=\$(grep -o 'console=[^ ]*' /proc/cmdline | tr '\n' ' '); sudo kexec -l $2/vmlinuz --initrd=$2/initrd.img --command-line=\"inst.text inst.repo=$3 inst.ks=file:/anywhere.ks \$CONSOLE_ARGS\" && sudo kexec -e) > /dev/null 2>&1"
     ssh_rc="$?"
 
     if [ "$ssh_rc" -eq 124 ]; then
